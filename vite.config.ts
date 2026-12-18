@@ -1,9 +1,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// The site is published at https://wolfmind-lab.github.io/ (root path).
+// GitHub Pages project URL: https://wolfmind-lab.github.io/Universal-Converter/
+// During local development and Windows desktop builds, use the root path.
+const base = process.env.GITHUB_ACTIONS === 'true' ? '/Universal-Converter/' : '/';
+
 export default defineConfig({
-  base: '/',
+  base,
   plugins: [react()],
   server: {
     host: '0.0.0.0',

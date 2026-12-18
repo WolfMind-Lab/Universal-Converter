@@ -1,20 +1,48 @@
-# Correzione pubblicazione GitHub Pages
+# Pubblicazione su GitHub Pages — Universal Converter
 
-Questa cartella contiene il progetto con il workflow GitHub Actions mancante.
+Repository di destinazione: `WolfMind-Lab/Universal-Converter`
 
-## Pubblicazione corretta
+URL pubblico del sito (GitHub Pages, repository di progetto):
 
-1. Nel repository `wolfmind-lab.github.io`, carica/sostituisci i file e le cartelle di questo progetto nella root. Non caricare la cartella contenitore `Universal-Converter-main`: carica il suo CONTENUTO.
-2. Verifica che il file `.github/workflows/deploy.yml` sia presente nel repository.
-3. Apri **Settings → Pages** e imposta **Source: GitHub Actions**.
-4. Apri **Actions** e controlla `Deploy Universal Converter to GitHub Pages`.
-5. Attendi che sia verde sia il job `build` sia il job `deploy`.
-6. Apri `https://wolfmind-lab.github.io/` in Safari e fai un aggiornamento forzato/ricarica.
+`https://wolfmind-lab.github.io/Universal-Converter/`
 
-## Perché prima appariva bianco
+> Non usare `https://wolfmind-lab.github.io/` per questo repository: quello è l'URL del sito principale dell'account e corrisponde a un eventuale repository separato chiamato `wolfmind-lab.github.io`.
 
-Il progetto è React + TypeScript + Vite. Il suo `index.html` punta a `/src/main.tsx`, che è codice sorgente e non può essere eseguito direttamente da GitHub Pages. Vite deve prima generare i file statici compilati in `dist/`. Nell'archivio ricevuto mancava il workflow `.github/workflows` che eseguisse questa compilazione e pubblicasse `dist`.
+## File inclusi in questa correzione
 
-## Importante
+- `vite.config.ts`: usa `/Universal-Converter/` solo durante la build su GitHub Actions e `/` in sviluppo locale/desktop.
+- `.github/workflows/deploy.yml`: installa le dipendenze, esegue `npm run build` e pubblica `dist` su GitHub Pages.
+- `public/.nojekyll`: evita che GitHub Pages applichi le regole Jekyll ai file pubblicati.
 
-GitHub Pages ospita solo il frontend statico. Il backend Fastify e le conversioni che richiedono FFmpeg, LibreOffice o ImageMagick non diventano disponibili automaticamente: vanno pubblicati su un server separato e collegati con un URL API. Per il momento prova prima che l'interfaccia si apra.
+## Pubblicazione
+
+1. Estrai lo ZIP sul computer.
+2. Apri la cartella `Universal-Converter-main` estratta.
+3. Carica **il contenuto** della cartella nella root del repository `WolfMind-Lab/Universal-Converter`, mantenendo le cartelle (`src`, `server`, `src-tauri`, `.github`, `public`). Non caricare la cartella contenitore `Universal-Converter-main` come sottocartella.
+4. Conferma il commit sul branch `main`.
+5. Nel repository GitHub apri `Settings` → `Pages`.
+6. In `Build and deployment` imposta `Source` su `GitHub Actions`.
+7. Apri `Actions` e attendi che `Deploy Universal Converter to GitHub Pages` termini con esito verde sia per `build` sia per `deploy`.
+8. Apri `https://wolfmind-lab.github.io/Universal-Converter/` da Safari su iPhone.
+
+Se il workflow fallisce, apri `Actions` → esecuzione rossa → job `build` e consulta la prima riga rossa dei log. Non continuare a cambiare file a caso: l'errore del log identifica la causa successiva.
+
+## Test locale
+
+Richiede Node.js 20 o superiore:
+
+```bash
+npm install
+npm run dev
+```
+
+Per verificare la build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Limiti funzionali attuali
+
+Questa correzione risolve la struttura di build e pubblicazione del frontend. GitHub Pages ospita solo file statici: non esegue il server Fastify né installa FFmpeg, LibreOffice o ImageMagick. La modalità `Tramite server` richiede un backend pubblicato separatamente e un URL API configurato. La modalità locale funziona soltanto per le conversioni implementate in `src/converters.ts`; il catalogo dei formati non equivale a supporto di conversione universale.
