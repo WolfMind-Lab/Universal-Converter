@@ -1,0 +1,16 @@
+CORREZIONE PUBBLICAZIONE UNIVERSAL CONVERTER
+
+Questo archivio contiene il workflow GitHub Actions per compilare il progetto Vite
+e pubblicare la cartella dist su GitHub Pages.
+
+INSTALLAZIONE
+1. Estrai l'archivio nella cartella principale del repository Universal-Converter.
+2. Mantieni il percorso: .github/workflows/deploy-vite.yml
+3. Carica/committa il file sul ramo main.
+4. In GitHub apri Settings > Pages e imposta Build and deployment > Source su GitHub Actions.
+5. In Actions verifica che "Deploy Universal Converter (Vite)" termini con successo.
+
+IMPORTANTE
+Questo archivio contiene SOLO il file di configurazione della pubblicazione, non il
+codice completo dell'applicazione. Non sostituisce il repository e non corregge da solo
+eventuali errori nel codice dell'app.
